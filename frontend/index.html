@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Scheduler - Deadline & Profit Maximizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Greedy Algorithm Visualizer</p>
+        <h1>Job Scheduler — Deadline & Profit Maximizer</h1>
+        <p class="subtitle">
+          Add deadline-bound jobs, maximize profit, and watch each greedy
+          placement unfold across the timeline.
+        </p>
+      </div>
+      <div class="hero-metrics" aria-label="Current scheduling totals">
+        <div>
+          <span id="heroJobs">0</span>
+          <small>Jobs</small>
+        </div>
+        <div>
+          <span id="heroSlots">0</span>
+          <small>Slots</small>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <aside class="panel controls-panel">
+        <div class="panel-heading">
+          <h2>Controls</h2>
+        </div>
+
+        <form id="jobForm" novalidate>
+          <label>
+            <span>Job ID</span>
+            <input id="jobId" type="text" placeholder="J1" autocomplete="off">
+            <small class="field-error" id="jobIdError"></small>
+          </label>
+
+          <label>
+            <span>Deadline</span>
+            <input id="deadline" type="number" min="1" step="1"
+              placeholder="2">
+            <small class="field-error" id="deadlineError"></small>
+          </label>
+
+          <label>
+            <span>Profit</span>
+            <input id="profit" type="number" min="1" step="1"
+              placeholder="100">
+            <small class="field-error" id="profitError"></small>
+          </label>
+
+          <button class="btn primary" type="submit">Add Job</button>
+        </form>
+
+        <div class="button-stack">
+          <button class="btn secondary" id="loadSampleBtn" type="button">
+            Load Sample Dataset
+          </button>
+          <button class="btn success" id="runBtn" type="button" disabled>
+            Run Scheduler
+          </button>
+          <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+      </aside>
+
+      <section class="panel jobs-panel">
+        <div class="panel-heading">
+          <h2>Jobs</h2>
+          <span class="panel-count" id="jobsCount">0 jobs</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Deadline</th>
+                <th>Profit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="jobsTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="jobsEmpty">
+            No jobs yet. Add one manually or load the sample dataset.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel timeline-panel">
+        <div class="panel-heading">
+          <h2>Timeline</h2>
+          <span class="panel-count" id="timelineStatus">Waiting</span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section class="panel trace-panel">
+        <div class="panel-heading">
+          <h2>Trace Log</h2>
+          <span class="panel-count" id="traceCount">0 steps</span>
+        </div>
+        <div class="trace-log" id="traceLog"></div>
+      </section>
+
+      <section class="stats-bar" aria-label="Scheduling summary">
+        <div class="stat-card">
+          <span>Total Profit</span>
+          <strong id="totalProfit">$0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Scheduled</span>
+          <strong id="scheduledCount">0 / 0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Skipped</span>
+          <strong id="skippedCount">0</strong>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
